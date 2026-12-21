@@ -25,7 +25,7 @@ die() {
 
 need_node() {
   command -v node >/dev/null 2>&1 || die "找不到 node，請先安裝 Node.js 22 或更新版本。"
-  major=$(node -p 'process.versions.node.split(".")[0]')
+  major=$(node -p 'parseInt(process.versions.node)')
   [ "$major" -ge 22 ] || die "需要 Node.js 22 或更新版本（目前 $(node -v)）。"
   command -v npm >/dev/null 2>&1 || die "找不到 npm。"
 }
