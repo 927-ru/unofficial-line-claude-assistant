@@ -26,7 +26,8 @@ function Fail([string]$Message, [int]$Code = 1) {
 
 function Test-Tools {
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Fail '找不到 node，請先安裝 Node.js 22 或更新版本。' }
-    $major = [int](& node -p 'process.versions.node.split(".")[0]')
+    # 傳給 node 的運算式不能含雙引號：Windows PowerShell 5.1 呼叫外部程式時會把它們吃掉，node 會收到語法錯誤。
+    $major = [int](& node -p 'parseInt(process.versions.node)')
     if ($major -lt 22) { Fail "需要 Node.js 22 或更新版本（目前 $(& node -v)）。" }
     if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Fail '找不到 npm。' }
 }
